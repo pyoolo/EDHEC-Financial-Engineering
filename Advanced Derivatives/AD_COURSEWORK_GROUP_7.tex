@@ -1,5 +1,5 @@
 %=============================================================================
-%  AD_COURSEWORK_GROUP_X.tex  --  Advanced Derivatives coursework 2026-27
+%  AD_COURSEWORK_GROUP_7.tex  --  Advanced Derivatives coursework 2026-27
 %  DRAFT.  All numbers, tables and figures are produced by
 %  ad_coursework_code.py (run it first: it writes ./figures and ./tables).
 %  Report (excluding cover page) must be at most 10 pages.
@@ -82,15 +82,15 @@
 {\LARGE Coursework Report}\\[6mm]
 {\Large Academic Year 2026--27}\\[18mm]
 
-{\Large\bfseries Group X}\\[10mm]
+{\Large\bfseries Group 7}\\[10mm]
 
 \begin{tabular}{@{}cll@{}}
 \toprule
 \# & Name & Student ID\\
 \midrule
-1 & Paolo Mastrogiacomo\hspace{2.5cm} & \hspace{3cm}\\
-2 & \hspace{7cm} & \hspace{3cm}\\
-3 & \hspace{7cm} & \hspace{3cm}\\
+1 & Alessandro Lolli & 103734\\
+2 & Paolo Mastrogiacomo & 103738\\
+3 & Léandre Peraldi & 95485\\
 \bottomrule
 \end{tabular}
 
@@ -190,7 +190,7 @@ below. High-gamma paths are those that stay near the strike. Using only the
 average gamma, the formula above already has a correlation of $0.87$ with
 the simulated error.
 
-\subsection*{1(h) Drift sensitivity}
+\subsection*{1(i) Drift sensitivity\protect\footnote{The brief labels two parts 1(g)/1(h) with the same question; we answer both in 1(f)--(g) above and keep the brief's label 1(i) here.}}
 \restab{q1_drift}{Hedging error for different real-world drifts ($N=52$,
 10,000 paths, the same random numbers for every $\mu$).}{tab:q1-drift}
 The drift has a \emph{very small} effect. Raising $\mu$ from $2.5\%$ to
@@ -316,7 +316,7 @@ average is exactly lognormal, so its price follows from a Black formula
 continuous-averaging Kemna--Vorst formula from the lecture.}{tab:q3-cv}
 The best estimate of the arithmetic Asian price is $\mathbf{5.3255}$
 (standard error $0.0032$) for $T_0=0$, and $7.5629$ ($0.0022$) for the
-original contract. The control variate cuts the standard error by a factor
+original contract. On this sample the plain estimate (7.344) lies below the CV value because the geometric MC price is also low ($7.239$ against the exact $7.456$): the paths happened to fall low, and the control removes exactly this sampling error. The control variate cuts the standard error by a factor
 of 35 to 75. The geometric price must be the \emph{discrete} formula: the
 continuous Kemna--Vorst value differs by about $0.02$, which would bias the
 estimate.

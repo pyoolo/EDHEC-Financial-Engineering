@@ -1,6 +1,6 @@
 """
 Advanced Derivatives -- Coursework 2026-27 (Dr J. Kerkhof)
-EDHEC M.Sc. in Financial Engineering -- Group X
+EDHEC M.Sc. in Financial Engineering -- Group 7
 
 One single code file for Questions 1-4.  It is split into cells with "# %%"
 markers, so it can be run cell by cell in VS Code / Jupyter, or in one go with
