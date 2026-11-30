@@ -34,7 +34,7 @@ Appendix~\ref{app:theory} explains each method and its assumptions.
 \paragraph{How the design was chosen.} A first run with ML models on raw (not scale-free) features lost to
 HAR-IV. To change the design \emph{without} looking at the test years, we compared alternatives on a separate
 \textbf{validation period, 2010--2011}, using only labels known before December 2009
-(\texttt{scripts/10\_validation\_design.py}, Table~\ref{tab:design} in Appendix~\ref{app:additional}). There,
-scale-free inputs beat raw ones for every model (e.g.\ random forest $-25\%\to-2\%$ against HAR-IV), the
+(\texttt{scripts/02\_validation\_design.py}, Table~\ref{tab:design} in Appendix~\ref{app:additional}). There,
+scale-free inputs beat raw ones for Lasso and both tree models (e.g.\ random forest $-25\%\to-2\%$ against HAR-IV), the
 neural network overfitted in every variant (so it is reported but not in the ensemble), and combining the ML
 ensemble with HAR-IV gave the lowest error ($+4.5\%$). These choices were then frozen.

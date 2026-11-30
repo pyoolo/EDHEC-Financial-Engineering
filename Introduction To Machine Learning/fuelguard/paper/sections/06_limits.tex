@@ -8,7 +8,9 @@ not significant for diesel. Most of the forecasting power comes from implied vol
 provides for free. Machine learning alone does not beat HAR-IV; it adds value in combination.
 \item \textbf{Economic differences between forecasts are not significant.} In the hedging backtest, any
 reasonable volatility forecast delivers most of the benefit; we cannot claim that FuelGuard's ranking above
-HAR-IV in Figure~\ref{fig:backtest} would persist.
+HAR-IV in Figure~\ref{fig:backtest} would persist. Forecasts also differ in how often they trigger a hedge
+(implied volatility, which is biased upwards, hedges 51\% of months against about 40\%), so part of the
+difference in tail cost reflects the hedging frequency rather than the accuracy of the forecast.
 \item \textbf{Design choices after a first run.} The scale-free design and the combination were selected on
 a 2010--2011 validation period after a first test run had shown raw ML losing to HAR-IV (Section~\ref{sec:methods}).
 The validation period precedes every test year, but our first run had already seen the test years.
@@ -30,6 +32,6 @@ Machine learning could not predict the direction of diesel prices, and no honest
 can. It can, however, help forecast \emph{risk}. Pooling 22 futures markets with scale-free features and
 combining the ML ensemble with the best econometric benchmark gives a small but statistically robust
 improvement over HAR-IV, consistent across markets and years. For a small haulier, a hedge driven by forecast
-volatility cuts the cost of the worst months by about 60\% at no extra average cost. The main lessons are
+volatility cuts the cost of the worst months by about 60\% with no measurable increase in average cost. The main lessons are
 methodological: choose a target the data can predict, beat the right benchmark, pool data to give flexible
 models enough observations, and choose designs on validation data, never on the test set.

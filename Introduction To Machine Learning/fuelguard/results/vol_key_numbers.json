@@ -300,54 +300,54 @@
    "Saving EUR/yr": -39.218
   },
   "Random walk": {
-   "Mean %": 0.467,
-   "St.dev %": 3.188,
-   "CVaR95 %": 6.813,
+   "Mean %": 0.481,
+   "St.dev %": 3.078,
+   "CVaR95 %": 6.713,
    "Worst %": 10.101,
-   "Months >5%": 10,
-   "Hedge ratio": 0.421,
+   "Months >5%": 9,
+   "Hedge ratio": 0.433,
    "CVaR95 EUR/month": 913.621,
-   "Saving EUR/yr": 790.523
+   "Saving EUR/yr": 747.607
   },
   "HAR": {
-   "Mean %": 0.415,
-   "St.dev %": 3.258,
+   "Mean %": 0.506,
+   "St.dev %": 3.195,
    "CVaR95 %": 7.031,
    "Worst %": 10.101,
    "Months >5%": 11,
-   "Hedge ratio": 0.413,
+   "Hedge ratio": 0.421,
    "CVaR95 EUR/month": 913.621,
-   "Saving EUR/yr": 894.573
+   "Saving EUR/yr": 769.449
   },
   "HAR-IV": {
-   "Mean %": 0.352,
-   "St.dev %": 3.233,
+   "Mean %": 0.421,
+   "St.dev %": 3.132,
    "CVaR95 %": 6.85,
    "Worst %": 10.101,
    "Months >5%": 9,
-   "Hedge ratio": 0.402,
+   "Hedge ratio": 0.407,
    "CVaR95 EUR/month": 913.621,
-   "Saving EUR/yr": 980.321
+   "Saving EUR/yr": 903.186
   },
   "Implied vol": {
-   "Mean %": 0.493,
-   "St.dev %": 2.845,
+   "Mean %": 0.487,
+   "St.dev %": 2.847,
    "CVaR95 %": 5.995,
    "Worst %": 10.101,
    "Months >5%": 7,
-   "Hedge ratio": 0.508,
+   "Hedge ratio": 0.506,
    "CVaR95 EUR/month": 821.527,
-   "Saving EUR/yr": 750.33
+   "Saving EUR/yr": 759.989
   },
   "Lasso": {
-   "Mean %": 0.456,
-   "St.dev %": 3.074,
+   "Mean %": 0.459,
+   "St.dev %": 3.064,
    "CVaR95 %": 6.589,
    "Worst %": 10.101,
    "Months >5%": 8,
    "Hedge ratio": 0.416,
    "CVaR95 EUR/month": 913.621,
-   "Saving EUR/yr": 791.029
+   "Saving EUR/yr": 780.954
   },
   "Random forest": {
    "Mean %": 0.401,
@@ -370,34 +370,34 @@
    "Saving EUR/yr": 943.522
   },
   "Neural network": {
-   "Mean %": 0.274,
-   "St.dev %": 3.459,
+   "Mean %": 0.268,
+   "St.dev %": 3.461,
    "CVaR95 %": 6.768,
    "Worst %": 10.101,
    "Months >5%": 9,
-   "Hedge ratio": 0.39,
+   "Hedge ratio": 0.388,
    "CVaR95 EUR/month": 941.159,
-   "Saving EUR/yr": 1022.477
+   "Saving EUR/yr": 1034.901
   },
   "ML ensemble": {
-   "Mean %": 0.389,
-   "St.dev %": 3.115,
+   "Mean %": 0.405,
+   "St.dev %": 3.08,
    "CVaR95 %": 6.589,
    "Worst %": 10.101,
    "Months >5%": 8,
-   "Hedge ratio": 0.407,
+   "Hedge ratio": 0.41,
    "CVaR95 EUR/month": 913.621,
-   "Saving EUR/yr": 878.379
+   "Saving EUR/yr": 870.825
   },
   "FuelGuard (HAR-IV + ML)": {
-   "Mean %": 0.366,
-   "St.dev %": 3.147,
+   "Mean %": 0.407,
+   "St.dev %": 3.108,
    "CVaR95 %": 6.589,
    "Worst %": 10.101,
    "Months >5%": 8,
-   "Hedge ratio": 0.402,
+   "Hedge ratio": 0.404,
    "CVaR95 EUR/month": 913.621,
-   "Saving EUR/yr": 920.046
+   "Saving EUR/yr": 880.37
   }
  },
  "backtest_months": 178,

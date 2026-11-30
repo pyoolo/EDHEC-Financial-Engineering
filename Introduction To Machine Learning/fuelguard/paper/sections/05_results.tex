@@ -12,8 +12,8 @@ HAR-IV on the daily cross-market average loss (Newey--West, 21 lags); negative v
 \end{table}
 
 \paragraph{Volatility is predictable.} Table~\ref{tab:pooled} shows that forecasting volatility is a very
-different problem from forecasting prices. Every model except the neural network improves on the random
-walk by 34--37\%, and within each market the forecasts explain most of the variation of next month's
+different problem from forecasting prices. HAR improves on the random walk by 15\%, and every model that uses implied volatility, except the neural
+network, by 34--37\%, and within each market the forecasts explain most of the variation of next month's
 volatility (e.g.\ $R^2=74\%$ for diesel, Table~\ref{tab:diesel}). Option prices carry the most information:
 adding implied volatility to HAR (HAR-IV) reduces the error by 24\% relative to HAR.
 
@@ -23,7 +23,8 @@ statistically indistinguishable from HAR-IV ($-0.2\%$, $p=0.89$). The neural net
 with 20\,000 training rows and early stopping it overfits, as the validation period had shown. The product,
 the equal-weight combination of HAR-IV and the ML ensemble, \textbf{reduces the error by 2.3\% relative to
 HAR-IV} with a Diebold--Mariano statistic of $-4.8$ ($p<0.001$), also improves the QLIKE loss, and beats
-HAR-IV in 13 of the 15 test years (Appendix~\ref{app:additional}). A 2\% gain over HAR-IV is in line with
+HAR-IV in 13 of the 15 test years (Appendix~\ref{app:additional}), although the gain is concentrated in
+2012, 2013 and 2017 (7--10\%) and is below 1\% in most other years. A 2\% gain over HAR-IV is in line with
 the gains reported by \citet{christensen2023} for individual stocks. The combination works because HAR-IV and
 the ML models make different errors: HAR-IV is market-specific and linear, the ML ensemble is pooled and
 non-linear.
@@ -75,11 +76,14 @@ lockable at decision, with a 1\% hedging margin.}
 evaluate 178 monthly decisions. Never hedging costs 0.88\% above the lockable price on average and 16.7\% in
 the worst 5\% of months, about 2\,800~EUR more than the price that could have been fixed for our reference
 firm. With FuelGuard, the firm hedges 40\% of months on average, its tail cost falls to \textbf{6.6\%}
-(about 900~EUR) with only 8 months above a 5\% overrun instead of 38, and its average cost falls to 0.37\%,
-saving about 900~EUR a year. A constant 50\% hedge achieves less (8.8\%) at a higher cost (0.94\%). The value
+(about 900~EUR) with only 8 months above a 5\% overrun instead of 38, and its average cost is 0.41\%. The
+lower average cost (about 900~EUR a year) is \emph{not} statistically significant ($t\approx1.2$ over 178
+months): hedging does not make fuel cheaper on average, it removes the worst months at no measurable extra
+cost. A constant 50\% hedge achieves less (8.8\%) at a higher cost (0.94\%). The value
 comes from \emph{conditioning the hedge on forecast risk}: all volatility forecasts, from the random walk to
 FuelGuard, give tail costs between 6.0\% and 7.0\%, and the differences between them are within sampling
-noise (the tail rests on 9 months).
+noise (the tail rests on 9 months). Average costs do not rank forecasts by accuracy either: the neural
+network, the least accurate model, has the lowest average cost (0.27\%).
 
 \paragraph{95\% worst case.} The bound implied by FuelGuard's forecast averages 8.4\% above the lockable
 price; it was exceeded in 14 of 178 months (7.9\% instead of 5\%; Kupiec $p=0.10$). All realised-volatility

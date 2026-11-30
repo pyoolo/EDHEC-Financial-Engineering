@@ -29,7 +29,7 @@ def relative(df: pd.DataFrame) -> pd.DataFrame:
     every log-volatility level is expressed relative to the market's current 22-day volatility, and the
     current level relative to the market's own long-run average. The ML target is the change
     y - lrv_22; the forecast is lrv_22 + prediction. Design chosen on the 2010-2011 validation period
-    (scripts/10_validation_design.py), before any test year."""
+    (scripts/02_validation_design.py), before any test year."""
     X = df[FEATURES].copy()
     for c in ["lrv_1", "lrv_5", "lrv_63", "liv", "lrv_longrun"]:
         X[c] = df[c] - df["lrv_22"]

@@ -76,7 +76,7 @@ paper/            LaTeX source of the report (reads results/)
 | ML alone | Matches HAR-IV (−0.2%, not significant). The neural network overfits |
 | **FuelGuard = HAR-IV + ML ensemble** | **−2.3% forecast error vs HAR-IV (DM p < 0.001)**, −26% vs HAR, −37% vs random walk. Better in 20/22 markets (6 significant, none significantly worse) and in 13/15 years |
 | Diesel only | +0.7% vs HAR-IV, not significant |
-| Hedging (178 months, 1% margin) | Cost of the worst 5% of months: 16.7% above the lockable price without hedging → **6.6%** with FuelGuard. Average cost also lower; about 900 EUR/year saved at 25,000 litres/month |
+| Hedging (178 months, 1% margin) | Cost of the worst 5% of months: 16.7% above the lockable price without hedging → **6.6%** with FuelGuard. Average cost not higher (about 900 EUR/year lower at 25,000 litres/month, not statistically significant) |
 
 What we cannot claim, and why the ML design was chosen on 2010–2011: see the report, Sections 3 and 6.
 

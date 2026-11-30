@@ -21,7 +21,7 @@ each market separately.
 \begin{enumerate}
 \item \textbf{A hedge ratio.} On the first trading day of each month, FuelGuard locks 100\% of next month's
 diesel if forecast volatility is above the 75th percentile of diesel's historical volatility, 50\% if it is
-above the median, and 0\% otherwise; both percentiles use data before the test year only. The same rule is
+above the median, and 0\% otherwise; both percentiles use only labels fully observed at least 30 days before the test year, as in the walk-forward. The same rule is
 applied to every forecast, so differences come from the forecast alone. The decision is taken at
 the close of $t$ and executed at the settlement of $t+1$; the hedged month is $t+2,\dots,t+22$. The
 \emph{market cost} $M_t$ is the average diesel price in EUR/litre over that month. The \emph{lockable

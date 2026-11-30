@@ -131,13 +131,14 @@ dates = dates[dates.isin(panel.index) & panel.reindex(dates)["premium"].notna().
 prem = panel.loc[dates, "premium"]
 lock, mkt = panel.loc[dates, "lock_price"], panel.loc[dates, "market_cost"]
 FORE = ["Random walk", "HAR", "HAR-IV", "Implied vol"] + ML + [FG]
-ho_all = D[D["market"] == "HO"].set_index("date")["y"].dropna()
+# thresholds use only labels fully observed 30 days before the test year (same embargo as the walk-forward)
+ho_all = D[D["market"] == "HO"].dropna(subset=["y", "label_end_date"]).set_index("label_end_date")["y"]
 H = pd.DataFrame(index=dates)
 H["Never lock (market)"], H["Always lock"], H["Always 50%"] = 0.0, 1.0, 0.5
 for f in FORE:
     s = hd.loc[dates, f]
-    med = pd.Series([ho_all[ho_all.index < pd.Timestamp(d.year, 1, 1)].median() for d in dates], index=dates)
-    q75 = pd.Series([ho_all[ho_all.index < pd.Timestamp(d.year, 1, 1)].quantile(0.75) for d in dates], index=dates)
+    med = pd.Series([ho_all[ho_all.index < pd.Timestamp(d.year, 1, 1) - pd.Timedelta(days=30)].median() for d in dates], index=dates)
+    q75 = pd.Series([ho_all[ho_all.index < pd.Timestamp(d.year, 1, 1) - pd.Timedelta(days=30)].quantile(0.75) for d in dates], index=dates)
     H[f] = np.where(s > q75, 1.0, np.where(s > med, 0.5, 0.0))
 cost = H.mul(lock * (1 + C.HEDGE_COST), axis=0) + (1 - H).mul(mkt, axis=0)
 over = cost.div(lock, axis=0) - 1

@@ -6,6 +6,8 @@ __pycache__/
 ~$*
 # original downloads (licensed Bloomberg exports): only the extracted data file is committed
 data/sources/
+# intermediate files rebuilt by scripts/01_build_dataset.py
+data/processed/
 # LaTeX build files
 paper/*.aux
 paper/*.log
