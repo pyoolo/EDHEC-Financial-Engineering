@@ -29,14 +29,14 @@ All random numbers use fixed seeds, so every number in the PDF is reproduced exa
 - [x] Group number (7) in the file names, on the cover page and in the code header.
 - [x] Names and student IDs of all three members on the cover page.
 - [ ] Re-read every explanation and make sure the whole group understands it. This is a draft.
-- [ ] Keep the report at **10 pages maximum**, cover excluded. It is currently exactly 10.
+- [ ] Keep the report at **12 pages maximum** (updated brief), cover excluded. It is currently 10.
 - [x] Rebuild the ZIP: `zip AD_COURSEWORK_GROUP_7.zip AD_COURSEWORK_GROUP_7.pdf ad_coursework_code.py`
 
 ## Assumptions and choices to review
 
 - **FinancePy 1.1.x** names the functions `value`/`delta`/`gamma`, not `bs_value`/`bs_delta`/`bs_gamma`. The import handles both versions.
-- **Q1(b):** the brief says "4 elements" but lists 5; we return all 5. Realised variance is the annualised sum of squared log-returns.
-- **Q1 numbering:** the PDF brief repeats 1(g) as 1(h). The report labels the drift question 1(i), as in the brief, with a footnote on the duplicated label.
+- **Q1(b):** returns the 5 requested outputs. Realised variance is the annualised sum of squared log-returns.
+- **Q1 numbering:** the updated brief removed the duplicated question, so the drift question is 1(h).
 - **Q3(f):** "T0 = 0" is read as averaging starting today, daily over 180 days. The original contract (T0 = 3m, 90 days) is shown as well. The control uses the **exact discrete** geometric price, not the continuous Kemna–Vorst formula, which would bias the estimate.
 - **Q3(g):** the theory gives only 2–8 paths because ρ > 0.999. The report says that in practice you would still use a few hundred.
 - **Q4** uses the 3(e) market data on the original contract (T0 = 3m) with P = 10,000.

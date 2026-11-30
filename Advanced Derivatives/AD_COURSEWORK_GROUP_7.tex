@@ -124,8 +124,8 @@ with drift $\mu$, the bank account accrues $e^{r\Delta t}$, and we rebalance
 to the new delta. Each rebalance is paid for out of the bank, so the
 portfolio is self-financing. At expiry the replication error is
 $\Delta_{T^-}S_T+B_T-(K-S_T)^+$. The realised variance is
-$\frac1T\sum_i \ln^2(S_{i+1}/S_i)$. The assignment says the output has four
-elements but lists five; we return all five.
+$\frac1T\sum_i \ln^2(S_{i+1}/S_i)$. The function returns the five requested
+outputs.
 \code{deltahedge}{\texttt{DeltaHedge}: self-financing delta hedge of a
 European put.}
 
@@ -202,7 +202,7 @@ is short gamma: she earns the volatility premium if realised volatility stays
 below the implied $20\%$ and loses if it ends above. The buyer who
 delta-hedges (gamma scalping) has the opposite position.
 
-\subsection*{1(i) Drift sensitivity\protect\footnote{The brief labels two parts 1(g)/1(h) with the same question; we answer both in 1(f)--(g) above and keep the brief's label 1(i) here.}}
+\subsection*{1(h) Drift sensitivity}
 \restab{q1_drift}{Hedging error for different real-world drifts ($N=52$,
 10,000 paths, the same random numbers for every $\mu$).}{tab:q1-drift}
 The drift has a \emph{very small} effect. Raising $\mu$ from $2.5\%$ to
@@ -351,10 +351,12 @@ $P_{\text{CV}}=10{,}000\cdot\operatorname{Var}_{\text{CV}}/
 \operatorname{Var}_{\text{plain}}=10{,}000\,(1-\rho^2)$.
 \restab{q3_paths}{Per-path variances and the equivalent number of paths
 (estimated with 10,000 paths).}{tab:q3-paths}
-Because $\rho>0.999$, in theory only a handful of paths (2--8) give the same
-precision as 10,000 plain paths. In practice you still need a few hundred
-paths to estimate $\beta$ reliably and for the normal approximation to hold.
-Even so, the saving is a factor of more than 1,000.
+With the 3(b) parameters, as the brief asks, $\rho\approx0.99995$:
+$P_{\text{CV}}=10{,}000\,(1-\rho^2)\approx1.06$, so 2 paths give the same
+variance as 10,000 plain paths (a variance reduction of about 9,500); the 3(f)
+contract needs about 8. In practice a few hundred paths are still needed to
+estimate $\beta$ reliably and for the normal approximation to hold, but the
+saving is a factor of more than 1,000.
 
 %=============================================================================
 \section*{Question 4: The delta of the Asian option}
