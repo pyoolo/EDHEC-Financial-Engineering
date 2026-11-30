@@ -148,8 +148,13 @@ visibly as $N$ increases.
 \restab{q1_moments}{Hedging error over 10,000 paths. ``Theory std.'' is the
 Derman--Kamal approximation $\sqrt{\pi/4}\,\mathcal V\sigma/\sqrt N$, with
 $\mathcal V$ the option's vega.}{tab:q1-moments}
-The mean error is essentially zero, so the hedge is unbiased: the premium
-is exactly enough to finance the replication. The variance falls roughly in
+The mean error is close to zero, so the premium is enough to finance the
+replication. At $N=12$ the mean $-0.038$ is about 2 standard errors from
+zero, so we checked it with 100,000 new paths: the mean is $-0.013$
+($\pm0.006$) with $\mu=8\%$ and $+0.002$ ($\pm0.006$) with $\mu=r$. Most of
+the $-0.038$ is noise, but a small discretisation bias remains when
+$\mu\neq r$, because between rebalances the stock drifts at $\mu$ while the
+hedge is priced at $r$; it vanishes as $N$ grows. The variance falls roughly in
 proportion to $1/N$: going from monthly to daily hedging cuts the standard
 deviation from $1.95$ to $0.43$, about a third of the premium down to
 $7\%$ of it. The simulated standard deviations match the Derman--Kamal
