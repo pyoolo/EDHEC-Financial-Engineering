@@ -153,7 +153,10 @@ is exactly enough to finance the replication. The variance falls roughly in
 proportion to $1/N$: going from monthly to daily hedging cuts the standard
 deviation from $1.95$ to $0.43$, about a third of the premium down to
 $7\%$ of it. The simulated standard deviations match the Derman--Kamal
-approximation almost exactly.
+approximation almost exactly. In practice each rebalance costs a bid--ask
+spread, and these costs grow with $N$ while the error standard deviation only
+falls like $1/\sqrt N$. A desk therefore picks the hedging frequency as a
+trade-off between hedging risk and transaction costs, not the highest $N$.
 
 \subsection*{1(f)--(g) Realised volatility, average gamma and the replication error}
 \begin{figure}[H]
@@ -189,6 +192,10 @@ low-volatility (blue) paths sit above zero and high-volatility (red) paths
 below. High-gamma paths are those that stay near the strike. Using only the
 average gamma, the formula above already has a correlation of $0.87$ with
 the simulated error.
+This is the trader's view of the hedge. A seller who delta-hedges the option
+is short gamma: she earns the volatility premium if realised volatility stays
+below the implied $20\%$ and loses if it ends above. The buyer who
+delta-hedges (gamma scalping) has the opposite position.
 
 \subsection*{1(i) Drift sensitivity\protect\footnote{The brief labels two parts 1(g)/1(h) with the same question; we answer both in 1(f)--(g) above and keep the brief's label 1(i) here.}}
 \restab{q1_drift}{Hedging error for different real-world drifts ($N=52$,
@@ -269,6 +276,10 @@ volatility instead gives a large bias and four times the variance
 \item \textbf{Main lesson.} Using the right volatility matters much more
   than the ordering. The naive hedge with the instantaneous volatility is
   biased ($+0.54$) and has a variance of $3.90$.
+\item \textbf{Market link.} The ``4\% then 28\%'' case is a known event,
+  like the one-week volatility before the UK election in Lecture 3. The
+  price is the same as with flat volatility, but the hedge is almost twice
+  as risky, so a market maker should charge an extra premium for it.
 \end{itemize}
 
 %=============================================================================
@@ -276,6 +287,9 @@ volatility instead gives a large bias and four times the variance
 %=============================================================================
 
 \subsection*{3(a) Pricing an arithmetic average Asian call}
+Asian options are common on commodities and FX: a buyer exposed to an
+average price over a period hedges exactly that average, and an average is
+much harder to manipulate than a single fixing at expiry.
 The stock is simulated under the risk-neutral measure. One step goes from
 $0$ to $T_0=0.25$, because nothing is averaged before $T_0$. Then 90 daily
 steps of $\Delta t=0.25/90$ go to $T=0.5$, and $\bar S$ is the average over
@@ -371,7 +385,11 @@ a good choice.
 Delta is estimated as the sample mean of
 $e^{-rT}\mathbb I(\bar S>K)\bar S/S(0)$ over the paths. The pathwise delta
 is $\mathbf{0.5637}$ with a standard error of $0.0057$. It needs no bump and
-only one simulation.
+only one simulation. It works because the payoff is continuous in $S(0)$
+(Lipschitz, with a kink only at $\bar S=K$). For a digital payoff
+$\mathbb I(\bar S>K)$ the pathwise derivative is zero almost everywhere and
+the estimator gives $0$; one would then use the likelihood ratio method,
+which differentiates the density of the paths instead of the payoff.
 
 \subsection*{4(c) Control variate for the delta}
 The control is the pathwise delta of the geometric option,
