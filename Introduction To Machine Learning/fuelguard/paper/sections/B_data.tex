@@ -1,0 +1,27 @@
+\section{Data dictionary}\label{app:data}
+
+\begin{sloppypar}
+\paragraph{The data file.} All data are in a single file, \texttt{data/fuelguard\_data.csv}: one row per
+market and trading day (111\,020 rows, 22 markets, January 2007 -- November 2026). Columns:
+\texttt{date}, \texttt{market}; the market's Bloomberg fields \texttt{PX\_SETTLE}, \texttt{PX\_OPEN},
+\texttt{PX\_HIGH}, \texttt{PX\_LOW}, \texttt{PX\_VOLUME} of the first generic contract and
+\texttt{PX\_SETTLE} of the second; the 30-day implied volatility
+\texttt{30DAY\_IMPVOL\_x\%MNY\_DF} for $x\in\{90,95,97.5,100,102.5,105,110\}$ and
+\texttt{1ST\_MTH\_IMPVOL\_100.0\%MNY\_DF}, \texttt{2ND\_MTH\_IMPVOL\_100.0\%MNY\_DF}; the common series VIX,
+VIX3M and VSTOXX (\texttt{PX\_LAST}); and the ECB euro reference rate EUR/USD of that day. Bloomberg data
+were downloaded through the EDHEC terminal with \texttt{BDH} formulas on 17--19 November 2026; the ECB
+series is public.
+\end{sloppypar}
+
+\paragraph{Diesel cost.} The backtest uses the diesel (NY Harbor ULSD) rows of the same file: first- and
+second-month settlement prices in US cents per gallon, converted to euros per litre with the same-day ECB
+rate (1 gallon = 3.785 litres).
+
+\begin{table}[H]
+\centering\scriptsize
+\fittable{\tabdir/vol_markets.tex}
+\caption{The 22 markets: market-days with a target, median and 95th percentile of realised volatility
+(Garman--Klass, next 21 days, annualised) and median 30-day implied volatility. Government-bond volatilities
+are price volatilities.}
+\label{tab:markets}
+\end{table}

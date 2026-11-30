@@ -1,0 +1,27 @@
+\section{First attempt: predicting price spikes}\label{app:v1}
+
+Our first design asked machine learning to predict the \emph{price} directly. We report it because its
+failure motivated the final product and because the guidelines ask what the product cannot do. Its code
+is not part of this submission, which contains only the final product; it remains in the project's Git
+history.
+
+\paragraph{Set-up.} Daily decisions on diesel trading days, January 2008 -- October 2026 (4\,701 days),
+21 daily market series (diesel, Brent, WTI and gas futures for two maturities; diesel and Brent implied
+volatility; copper, gold and Treasury futures; VIX; equity and energy indices; US and euro inflation
+expectations; EUR/USD) and 57 engineered features. Targets: the premium $R_t=M_t/P_t-1$ of next month's
+diesel cost over the lockable price (regression, as defined in Section~\ref{sec:evaluation}) and a
+\emph{spike} $\1\{R_t>5\%\}$ (classification, 19\% of days). Models: $L_2$-logistic and ridge regression,
+random forest and gradient boosting, in the same kind of purged expanding walk-forward (2012--2026).
+
+\paragraph{Results.} The premium was not predictable: the best out-of-sample $R^2$ against the futures
+price was 0.5\%, no Diebold--Mariano test was significant, and cross-validation always chose the strongest
+ridge penalty, i.e.\ a constant forecast. Spikes were predictable only modestly: AUC 0.59--0.64 for the
+57-feature models and positive Brier skill only for the random forest, while simply ranking days by diesel
+implied volatility gave an AUC of 0.71. Skill collapsed in 2023 and 2026, when spikes started from calm
+markets, and in a hedging backtest a simple rule ``lock when implied volatility is above its median'' beat
+every classifier. A first version of the target also compared futures of different delivery months, which
+overstated the benefit of always locking (4.6\% instead of 2.2\% over 2022--2026); the same-contract strip
+of Section~\ref{sec:evaluation} corrects this.
+
+\paragraph{Lesson.} The predictable part of the problem is \emph{volatility}, not direction. This led to
+the final product, which forecasts next month's volatility and uses it to set the hedge.
