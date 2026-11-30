@@ -221,6 +221,13 @@ q1_drift_tab = pd.DataFrame({
 })
 save_table(q1_drift_tab, "q1_drift")
 
+# 1(e) robustness check: is the N=12 mean error (-0.038, ~2 s.e.) a real bias?
+# Re-run with 100,000 fresh paths, once with mu = 8% and once with mu = r.
+for mu in (0.08, 0.04):
+    chk = run_hedge_paths(n_paths=100_000, seed=2024, N=12, **{**BASE, "mu": mu})
+    se = chk["error"].std() / np.sqrt(len(chk))
+    print(f"N=12, mu={mu:.2f}: mean error {chk['error'].mean():.4f} (s.e. {se:.4f})")
+
 # PLAIN ENGLISH (Q1):
 # * The hedge works on average (mean error ~ 0) but is never perfect because
 #   we only rebalance N times a year.  The error's standard deviation roughly

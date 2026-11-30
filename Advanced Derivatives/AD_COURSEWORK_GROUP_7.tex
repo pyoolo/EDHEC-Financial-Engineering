@@ -151,7 +151,7 @@ $\mathcal V$ the option's vega.}{tab:q1-moments}
 The mean error is close to zero, so the premium is enough to finance the
 replication. At $N=12$ the mean $-0.038$ is about 2 standard errors from
 zero, so we checked it with 100,000 new paths: the mean is $-0.013$
-($\pm0.006$) with $\mu=8\%$ and $+0.002$ ($\pm0.006$) with $\mu=r$. Most of
+($\pm0.006$) with $\mu=8\%$ and $-0.003$ ($\pm0.006$) with $\mu=r$. Most of
 the $-0.038$ is noise, but a small discretisation bias remains when
 $\mu\neq r$, because between rebalances the stock drifts at $\mu$ while the
 hedge is priced at $r$; it vanishes as $N$ grows. The variance falls roughly in
@@ -271,7 +271,7 @@ volatility instead gives a large bias and four times the variance
   high-first). The same variance delivered in fewer, larger moves is harder
   to hedge discretely.
 \item \textbf{Ordering.} Low-volatility-first is slightly riskier than
-  high-volatility-first ($1.69$ against $1.58$ at $N=52$). With the quiet
+  high-volatility-first ($1.69$ against $1.58$ at $N=52$). A likely explanation is that, with the quiet
   period first, the stock is still close to the strike when the volatile
   period starts, and those large moves then happen close to expiry, where
   delta changes fastest for at-the-money paths. With the volatile period
