@@ -1,19 +1,20 @@
 \section{Use of AI tools}\label{app:ai}
 
-\emph{The group should complete this section with its own account; the draft below describes how the
-AI assistant was used to produce the first version of the repository and report.}
+\paragraph{Tools.} Claude (Anthropic), used through the Claude app for the design, code and first draft,
+and through Claude Code, inside the code editor, for the final review and corrections of the repository.
 
-\paragraph{Tool.} Claude (Anthropic), used through the Claude app.
-
-\paragraph{Tasks.}
+\paragraph{What the AI did.}
 \begin{itemize}
-\item \textbf{Brainstorming the product}: from an initial idea on electricity costs for Italian SMEs to
-the final diesel-hedging product, choice of client (bank) and benchmark.
-\item \textbf{Data}: list of Bloomberg tickers and fields; parsing of the Bloomberg Excel exports and of
-the ECB SDMX file.
-\item \textbf{Code}: first version of the full pipeline (\texttt{src/fuelguard}, \texttt{scripts/}),
+\item \textbf{Product idea}: brainstorming from an initial idea on electricity costs for Italian SMEs to
+the final diesel-hedging product, the choice of client (a bank) and of the benchmarks.
+\item \textbf{Data}: the list of Bloomberg tickers and fields, and the code that parses the Bloomberg Excel
+exports and the ECB SDMX file into the single data file. The Bloomberg data themselves were downloaded by
+the group on the EDHEC terminal.
+\item \textbf{Code}: the first version of the whole pipeline (\texttt{src/fuelguard}, \texttt{scripts/}),
 including the purged walk-forward evaluation and the leakage tests.
-\item \textbf{Report}: first draft of the text, figures and tables, including Appendix~\ref{app:theory}.
+\item \textbf{Report}: the first draft of the text, figures and tables, including Appendix~\ref{app:theory}.
+\item \textbf{Review}: a critical review of the research, the code and the report before submission, and the
+corrections listed below.
 \end{itemize}
 
 \paragraph{Main prompts (abridged).} ``Which data can we use to build a small university project to
@@ -22,14 +23,37 @@ Focus on a specific subtopic: what are we selling?''; ``Are these Bloomberg file
 analysis?''; ``Which directions do you propose if results are not good?''; ``Build a full GitHub repository
 with a paper, fully analysed, including the theoretical concepts of machine learning.''; ``It does not work
 well, confirm? Let's find a way to make machine learning work: change the objective or the system, reason
-first about what could work, inspired by the literature.''; ``Redo it on volatility.''
+first about what could work, inspired by the literature.''; ``Redo it on volatility.''; and, for the final
+review, ``How do you rate the research? The code? The assignment?'' and ``Make the corrections you can.''
 
-\paragraph{How we checked the outputs.} [To be completed by the group, e.g.:] we reran the full pipeline
-from a clean copy; checked the leakage tests and added a deliberately leaky feature to verify that the test
-fails; compared yearly average prices with published figures; recomputed key numbers of Section~\ref{sec:results}
-from the saved predictions; checked every reference; and rewrote the sections we present.
-Corrections made during the work: a first analysis compared futures of different delivery months and
-overstated the benefit of always locking (fixed with a same-contract strip, Section~\ref{sec:evaluation}); the
-spike-prediction product was replaced by volatility forecasting after it failed out of sample; and the
-final ML design was chosen on a 2010--2011 validation period rather than on the test years
+\paragraph{How we checked the outputs.}
+\begin{itemize}
+\item \textbf{Reproducibility}: we reran the pipeline from the data file and checked that the regenerated
+tables match the committed ones (differences only in the last decimal digit).
+\item \textbf{Leakage}: the automated tests pass; we then added a deliberately leaky feature (the next
+day's range) and checked that the test catches it, so the test does detect look-ahead.
+\item \textbf{Numbers}: every figure quoted in Sections~\ref{sec:results}--\ref{sec:limits} was compared
+with the result tables produced by the code.
+\item \textbf{Claims}: we asked the AI to criticise its own work and recomputed the statistics behind the
+claims it questioned, such as the significance of the average saving in the hedging backtest.
+\end{itemize}
+
+\paragraph{Errors found and corrected.} The checks showed that AI output cannot be taken at face value.
+\begin{itemize}
+\item The first cost target compared futures of different delivery months and overstated the benefit of
+always locking; it was replaced by a same-contract strip (Section~\ref{sec:evaluation}).
+\item The spike-prediction product failed out of sample and was replaced by volatility forecasting
+(Appendix~\ref{app:v1}).
+\item The final ML design was chosen on a 2010--2011 validation period rather than on the test years
 (Section~\ref{sec:methods}).
+\item The hedge thresholds used labels that ended a few days inside the test year; they now respect the same
+30-day embargo as the walk-forward (small effect: average cost 0.37\% $\to$ 0.41\%, tail cost unchanged).
+\item The draft claimed that every model beat the random walk by 34--37\% and that scale-free inputs helped
+every model; both statements were false (HAR and the neural network) and were corrected.
+\item The draft claimed that hedging also lowers the average cost; the saving is not statistically
+significant ($t\approx1.2$), and the text now says so.
+\item Code and documentation referred to script names that no longer existed.
+\end{itemize}
+
+\paragraph{Responsibility.} The AI wrote most of the code and the first draft; the group chose the product,
+supplied the data, decided which results to report and is responsible for every claim in this report.
