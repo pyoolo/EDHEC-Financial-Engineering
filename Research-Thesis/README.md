@@ -10,6 +10,13 @@ futures, government bond futures and credit (ETFs and the CDX IG index).
 [`data/README.md`](data/README.md) for the file layout and how to export it.
 A synthetic-data generator lets anyone run the code without Bloomberg.
 
+**Related work.** This folder is the single source for the thesis. The
+gas-specific companion, the [Henry Hub Volatility Playbook](https://github.com/pyoolo/Commodities/tree/main/projects/03-henry-hub-vol-playbook)
+in the Commodities repository, goes deeper on the weekly EIA storage report,
+the seasonal premium and the call skew, using the same contract calendar,
+roll convention and variance strike (shared there as
+[`commodities_core`](https://github.com/pyoolo/Commodities/tree/main/commodities_core)).
+
 ## Supported instruments
 
 | Code | Instrument | Exchange | Contract cycle | Strike |
