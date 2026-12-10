@@ -24,9 +24,10 @@ Quantitative Portfolio Management/
 ├── assignments/
 │   ├── Assignment-1/   # Financial data and performance measurement
 │   ├── Assignment-2/   # Mean-variance portfolios and estimation error
-│   └── Assignment-3/   # Black-Litterman model
-├── notebooks/          # Didactic Python notebooks, one per lecture topic
-├── notes/              # LaTeX lecture notes (Part 1: Ch. 1-4, Part 2: Ch. 5-8)
+│   ├── Assignment-3/   # Black-Litterman model
+│   └── Assignment-4/   # Parametric portfolio policies and volatility timing
+├── notebooks/          # Didactic Python notebooks (Python toolkit, Chapter 1)
+├── notes/              # LaTeX lecture notes, Part 1 (Ch. 1-4)
 ├── README.md
 └── requirements.txt
 ```
